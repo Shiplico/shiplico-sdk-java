@@ -19,8 +19,8 @@ Do not use the library in an Android application. The key opens the whole shop, 
 The library is not on Maven Central yet, so build it from GitHub first:
 
 ```bash
-git clone --branch v0.1.0 https://github.com/Shiplico/shiplico-java
-mvn --file shiplico-java install
+git clone --branch v0.1.0 https://github.com/Shiplico/shiplico-sdk-java
+mvn --file shiplico-sdk-java install
 ```
 
 ### Maven users
@@ -28,7 +28,7 @@ mvn --file shiplico-java install
 ```xml
 <dependency>
     <groupId>com.shiplico</groupId>
-    <artifactId>shiplico-java</artifactId>
+    <artifactId>shiplico-sdk-java</artifactId>
     <version>0.1.0</version>
 </dependency>
 ```
@@ -41,7 +41,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.shiplico:shiplico-java:0.1.0'
+    implementation 'com.shiplico:shiplico-sdk-java:0.1.0'
 }
 ```
 
