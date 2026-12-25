@@ -47,7 +47,7 @@ dependencies {
 
 ## Usage
 
-Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+Create a key under **API keys** in Shiplico.
 
 ```java
 import com.shiplico.ShiplicoClient;
@@ -55,8 +55,7 @@ import com.shiplico.model.Order;
 import com.shiplico.model.OrderParams;
 import com.shiplico.model.Recipient;
 
-ShiplicoClient shiplico = ShiplicoClient.builder(System.getenv("SHIPLICO_KEY"), System.getenv("SHIPLICO_API"))
-        .build();
+ShiplicoClient shiplico = ShiplicoClient.builder(System.getenv("SHIPLICO_KEY")).build();
 
 Order order = shiplico.orders().send("1001", OrderParams.builder("CMD-1001")
         .deliveryMode("Express")
@@ -82,7 +81,7 @@ One client can serve several threads.
 The library says which values can be `null`, so Kotlin checks them:
 
 ```kotlin
-val shiplico = ShiplicoClient.builder(key, address).build()
+val shiplico = ShiplicoClient.builder(key).build()
 
 for (parcel in shiplico.parcels().list(mapOf("status" to "labelled"))) {
     println("${parcel.order} ${parcel.trackingNumber ?: "no number"}")
@@ -170,7 +169,7 @@ Every exception extends `ShiplicoException`, which is unchecked.
 ## Configuration
 
 ```java
-ShiplicoClient shiplico = ShiplicoClient.builder(key, address)
+ShiplicoClient shiplico = ShiplicoClient.builder(key)
         .locale("fr")
         .maxRetries(3)
         .timeout(Duration.ofSeconds(10))
