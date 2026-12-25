@@ -5,10 +5,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.shiplico</groupId>
-    <artifactId>shiplico-java</artifactId>
+    <artifactId>shiplico-sdk-java</artifactId>
     <version>0.1.0</version>
 
-    <name>shiplico-java</name>
+    <name>shiplico-sdk-java</name>
     <description>Java library for the Shiplico API</description>
     <url>https://github.com/Shiplico/shiplico-java</url>
     <licenses>
