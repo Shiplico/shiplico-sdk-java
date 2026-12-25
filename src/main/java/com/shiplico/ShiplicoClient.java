@@ -1,0 +1,109 @@
+package com.shiplico;
+
+import com.shiplico.service.OrderService;
+import com.shiplico.service.ParcelService;
+import com.shiplico.service.WebhookEndpointService;
+import java.net.http.HttpClient;
+import java.time.Duration;
+import java.util.function.Consumer;
+import org.jspecify.annotations.Nullable;
+
+/** Calls the API of Shiplico for one shop. One client can serve several threads. */
+public final class ShiplicoClient {
+    public static final String VERSION = "0.1.0";
+
+    private final OrderService orders;
+    private final ParcelService parcels;
+    private final WebhookEndpointService webhookEndpoints;
+
+    private ShiplicoClient(ApiClient api) {
+        orders = new OrderService(api);
+        parcels = new ParcelService(api);
+        webhookEndpoints = new WebhookEndpointService(api);
+    }
+
+    /**
+     * @param apiKey the key of the shop. Keep it on your server
+     * @param baseUrl the address of Shiplico, with "api." in front of its name
+     */
+    public static Builder builder(String apiKey, String baseUrl) {
+        return new Builder(apiKey, baseUrl);
+    }
+
+    public OrderService orders() {
+        return orders;
+    }
+
+    public ParcelService parcels() {
+        return parcels;
+    }
+
+    public WebhookEndpointService webhookEndpoints() {
+        return webhookEndpoints;
+    }
+
+    public static final class Builder {
+        final String apiKey;
+        private final String baseUrl;
+        private @Nullable HttpClient httpClient;
+        @Nullable String locale;
+        int maxRetries = 2;
+        Duration timeout = Duration.ofSeconds(30);
+        Consumer<Duration> sleep = Builder::pause;
+
+        private Builder(String apiKey, String baseUrl) {
+            this.apiKey = apiKey;
+            this.baseUrl = baseUrl;
+        }
+
+        /** The language of the problems: "en" or "fr". */
+        public Builder locale(String locale) {
+            this.locale = locale;
+
+            return this;
+        }
+
+        /** The number of new attempts after a failure. The default is 2. */
+        public Builder maxRetries(int maxRetries) {
+            this.maxRetries = maxRetries;
+
+            return this;
+        }
+
+        /** The time to wait for an answer. The default is 30 seconds. */
+        public Builder timeout(Duration timeout) {
+            this.timeout = timeout;
+
+            return this;
+        }
+
+        /** Your own HTTP client, to set a proxy for example. */
+        public Builder httpClient(HttpClient httpClient) {
+            this.httpClient = httpClient;
+
+            return this;
+        }
+
+        Builder sleep(Consumer<Duration> sleep) {
+            this.sleep = sleep;
+
+            return this;
+        }
+
+        public ShiplicoClient build() {
+            HttpClient http = httpClient != null
+                    ? httpClient
+                    : HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+
+            return new ShiplicoClient(new ApiClient(this, baseUrl, http));
+        }
+
+        private static void pause(Duration delay) {
+            try {
+                Thread.sleep(delay.toMillis());
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+}
