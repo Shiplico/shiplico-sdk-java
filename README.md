@@ -88,3 +88,13 @@ for (parcel in shiplico.parcels().list(mapOf("status" to "labelled"))) {
     println("${parcel.order} ${parcel.trackingNumber ?: "no number"}")
 }
 ```
+
+## Orders
+
+`send()` creates the order, or updates it if it exists. The first argument is the identifier of the order in your shop, without a slash. You can send the same order twice: the second call changes nothing.
+
+```java
+Order order = shiplico.orders().retrieve("1001");
+```
+
+An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictException`.
