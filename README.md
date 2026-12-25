@@ -192,3 +192,7 @@ The documentation of Shiplico describes each field of the API and each event of 
 ```bash
 mvn verify
 ```
+
+## License
+
+The library is available under the [MIT License](LICENSE).
