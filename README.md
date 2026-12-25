@@ -98,3 +98,13 @@ Order order = shiplico.orders().retrieve("1001");
 ```
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictException`.
+
+## Parcels
+
+```java
+for (Parcel parcel : shiplico.parcels().list(Map.of("status", "labelled", "labelledAt[after]", "2027-01-01"))) {
+    System.out.println(parcel.order() + " " + parcel.trackingNumber());
+}
+```
+
+When `parcel.simulated()` is `true`, the label is a specimen: do not send its number to the buyer.
