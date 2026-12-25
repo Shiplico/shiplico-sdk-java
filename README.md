@@ -186,3 +186,9 @@ ShiplicoClient shiplico = ShiplicoClient.builder(key, address)
 ## Documentation
 
 The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
+
+## Development
+
+```bash
+mvn verify
+```
