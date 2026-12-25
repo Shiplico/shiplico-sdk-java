@@ -117,7 +117,7 @@ public final class ApiClient {
                 .timeout(options.timeout)
                 .header("Accept", "application/ld+json")
                 .header("Authorization", "Bearer " + options.apiKey)
-                .header("User-Agent", "shiplico-java/" + ShiplicoClient.VERSION);
+                .header("User-Agent", "shiplico-sdk-java/" + ShiplicoClient.VERSION);
         if (options.locale != null) {
             request.header("Accept-Language", options.locale);
         }
