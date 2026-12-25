@@ -1,4 +1,4 @@
-# Shiplico Java library
+# Shiplico Java SDK
 
 [![CI](https://github.com/Shiplico/shiplico-sdk-java/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-java/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-java)](LICENSE)
