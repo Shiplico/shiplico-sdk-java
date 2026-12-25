@@ -76,3 +76,15 @@ order.problems().forEach(problem -> System.out.println(problem.field() + ": " + 
 ```
 
 One client can serve several threads.
+
+## Kotlin
+
+The library says which values can be `null`, so Kotlin checks them:
+
+```kotlin
+val shiplico = ShiplicoClient.builder(key, address).build()
+
+for (parcel in shiplico.parcels().list(mapOf("status" to "labelled"))) {
+    println("${parcel.order} ${parcel.trackingNumber ?: "no number"}")
+}
+```
