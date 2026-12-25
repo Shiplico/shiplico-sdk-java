@@ -12,6 +12,8 @@ import org.jspecify.annotations.Nullable;
 public final class ShiplicoClient {
     public static final String VERSION = "0.1.0";
 
+    private static final String API_URL = "https://api.shiplico.example";
+
     private final OrderService orders;
     private final ParcelService parcels;
     private final WebhookEndpointService webhookEndpoints;
@@ -24,10 +26,9 @@ public final class ShiplicoClient {
 
     /**
      * @param apiKey the key of the shop. Keep it on your server
-     * @param baseUrl the address of Shiplico, with "api." in front of its name
      */
-    public static Builder builder(String apiKey, String baseUrl) {
-        return new Builder(apiKey, baseUrl);
+    public static Builder builder(String apiKey) {
+        return new Builder(apiKey);
     }
 
     public OrderService orders() {
@@ -44,16 +45,15 @@ public final class ShiplicoClient {
 
     public static final class Builder {
         final String apiKey;
-        private final String baseUrl;
         private @Nullable HttpClient httpClient;
+        private String baseUrl = API_URL;
         @Nullable String locale;
         int maxRetries = 2;
         Duration timeout = Duration.ofSeconds(30);
         Consumer<Duration> sleep = Builder::pause;
 
-        private Builder(String apiKey, String baseUrl) {
+        private Builder(String apiKey) {
             this.apiKey = apiKey;
-            this.baseUrl = baseUrl;
         }
 
         /** The language of the problems: "en" or "fr". */
@@ -80,6 +80,13 @@ public final class ShiplicoClient {
         /** Your own HTTP client, to set a proxy for example. */
         public Builder httpClient(HttpClient httpClient) {
             this.httpClient = httpClient;
+
+            return this;
+        }
+
+        /** Another address of the API, for your tests. */
+        public Builder baseUrl(String baseUrl) {
+            this.baseUrl = baseUrl;
 
             return this;
         }

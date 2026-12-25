@@ -57,7 +57,8 @@ final class FakeApi implements AutoCloseable {
     }
 
     ShiplicoClient client() {
-        return ShiplicoClient.builder("shiplico_test", "http://127.0.0.1:" + server.getAddress().getPort() + "/")
+        return ShiplicoClient.builder("shiplico_test")
+                .baseUrl("http://127.0.0.1:" + server.getAddress().getPort() + "/")
                 .locale("fr")
                 .sleep(delays::add)
                 .build();
