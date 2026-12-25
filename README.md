@@ -119,3 +119,34 @@ Page<Order> page = shiplico.orders().list(Map.of("status", "blocked", "page", 2,
 System.out.println(page.totalItems());
 System.out.println(page.items());
 ```
+
+## Webhooks
+
+Add an address under **Webhooks** in Shiplico, or with the API. The secret is given only once:
+
+```java
+String secret = shiplico.webhookEndpoints()
+        .create("https://www.my-shop.com/shiplico", List.of(WebhookEvent.LABEL_CREATED))
+        .secret();
+```
+
+On the page that receives the messages, check the signature before you trust the content. Give the body exactly as you received it:
+
+```java
+@Override
+protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException {
+    try {
+        WebhookEvent event = Webhook.constructEvent(
+                request.getInputStream().readAllBytes(), request::getHeader, secret);
+
+        if (event.type().equals(WebhookEvent.LABEL_CREATED)) {
+            System.out.println(event.data().path("trackingNumber").asText());
+        }
+        response.setStatus(204);
+    } catch (SignatureVerificationException exception) {
+        response.setStatus(401);
+    }
+}
+```
+
+The same message can arrive twice. Its `event.id()` stays the same, so save it and ignore the second one.
