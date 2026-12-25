@@ -6,3 +6,10 @@
 The Shiplico Java library calls the API of Shiplico from a server written in Java or in Kotlin. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
 
 The API cannot create a label: a person confirms each batch in Shiplico.
+
+## Requirements
+
+- Java 17 or later.
+- A Shiplico plan that includes the API: Pro, Business or Scale.
+
+Do not use the library in an Android application. The key opens the whole shop, so it must stay on your server.
