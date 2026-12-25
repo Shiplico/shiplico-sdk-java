@@ -10,7 +10,7 @@
 
     <name>shiplico-sdk-java</name>
     <description>Java library for the Shiplico API</description>
-    <url>https://github.com/Shiplico/shiplico-java</url>
+    <url>https://github.com/Shiplico/shiplico-sdk-java</url>
     <licenses>
         <license>
             <name>MIT License</name>
@@ -24,8 +24,8 @@
         </developer>
     </developers>
     <scm>
-        <url>https://github.com/Shiplico/shiplico-java</url>
-        <connection>scm:git:https://github.com/Shiplico/shiplico-java.git</connection>
+        <url>https://github.com/Shiplico/shiplico-sdk-java</url>
+        <connection>scm:git:https://github.com/Shiplico/shiplico-sdk-java.git</connection>
     </scm>
 
     <properties>
