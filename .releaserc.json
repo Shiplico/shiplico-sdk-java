@@ -15,7 +15,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "sed -i '0,/<version>/s/<version>.*</<version>${nextRelease.version}</' pom.xml && sed -i 's/VERSION = \".*\"/VERSION = \"${nextRelease.version}\"/' src/main/java/com/shiplico/ShiplicoClient.java && sed -i 's/branch v[0-9.]*/branch v${nextRelease.version}/; s/<version>.*</<version>${nextRelease.version}</; s/shiplico-java:[0-9.]*/shiplico-java:${nextRelease.version}/' README.md"
+        "prepareCmd": "sed -i '0,/<version>/s/<version>.*</<version>${nextRelease.version}</' pom.xml && sed -i 's/VERSION = \".*\"/VERSION = \"${nextRelease.version}\"/' src/main/java/com/shiplico/ShiplicoClient.java && sed -i 's/branch v[0-9.]*/branch v${nextRelease.version}/; s/<version>.*</<version>${nextRelease.version}</; s/shiplico-sdk-java:[0-9.]*/shiplico-sdk-java:${nextRelease.version}/' README.md"
       }
     ],
     [
