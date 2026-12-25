@@ -44,3 +44,35 @@ dependencies {
     implementation 'com.shiplico:shiplico-java:0.1.0'
 }
 ```
+
+## Usage
+
+Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+
+```java
+import com.shiplico.ShiplicoClient;
+import com.shiplico.model.Order;
+import com.shiplico.model.OrderParams;
+import com.shiplico.model.Recipient;
+
+ShiplicoClient shiplico = ShiplicoClient.builder(System.getenv("SHIPLICO_KEY"), System.getenv("SHIPLICO_API"))
+        .build();
+
+Order order = shiplico.orders().send("1001", OrderParams.builder("CMD-1001")
+        .deliveryMode("Express")
+        .weight("1.6")
+        .weightUnit("kg")
+        .recipient(Recipient.builder()
+                .name("Alix Exemple")
+                .line1("1 rue des Essais")
+                .postalCode("76600")
+                .city("Le Havre")
+                .country("FR")
+                .email("client@example.com")
+                .build())
+        .build());
+
+order.problems().forEach(problem -> System.out.println(problem.field() + ": " + problem.action()));
+```
+
+One client can serve several threads.
