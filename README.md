@@ -182,3 +182,7 @@ ShiplicoClient shiplico = ShiplicoClient.builder(key, address)
 - `maxRetries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
 - `timeout` is the time to wait for an answer. The default is 30 seconds.
 - `httpClient` is your own `java.net.http.HttpClient`.
+
+## Documentation
+
+The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
