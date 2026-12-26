@@ -13,8 +13,8 @@ final class ParcelServiceTest {
     private static final String PARCEL =
             """
             {"reference": "K7M2PQ9XWA", "order": "/orders/order%201001", "status": "labelled", "carrier": "ups",
-             "service": "ups_standard", "weight": 1600, "trackingNumber": "1Z999AA10123456784", "isReturn": false,
-             "simulated": true, "labelledAt": "2027-01-15T10:30:00+01:00"}
+             "carrierName": "UPS", "service": "ups_standard", "weight": 1600, "trackingNumber": "1Z999AA10123456784",
+             "isReturn": false, "simulated": true, "labelledAt": "2027-01-15T10:30:00+01:00"}
             """;
 
     @Test
@@ -24,6 +24,7 @@ final class ParcelServiceTest {
 
             assertEquals("/parcels/K7M2PQ9XWA", api.requests.get(0).path());
             assertEquals("order 1001", parcel.order());
+            assertEquals("UPS", parcel.carrierName());
             assertEquals("1Z999AA10123456784", parcel.trackingNumber());
             assertNull(parcel.trackingPage());
             assertTrue(parcel.simulated());
