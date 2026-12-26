@@ -87,6 +87,27 @@ Order order = shiplico.orders().retrieve("1001");
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` throws a `ConflictException`.
 
+### Pickup points
+
+When the buyer chose a service with a pickup point, find the points near their address. The weight is in grams.
+
+```java
+List<PickupPoint> points = shiplico.pickupPoints().list(Map.of(
+        "deliveryMode", "Pickup point",
+        "country", "FR",
+        "postalCode", "76600",
+        "weight", 1600));
+
+shiplico.orders().send("1001", OrderParams.builder("CMD-1001")
+        .deliveryMode("Pickup point")
+        .recipient(recipient)
+        .pickupPoint(points.get(0).id())
+        .pickupNetwork(points.get(0).network())
+        .build());
+```
+
+The delivery mode is the one of your shop. A delivery rule in Shiplico must link it to a service with a pickup point. Some carriers do not give the position of the points.
+
 ### Customs
 
 A parcel that leaves the European Union needs a customs declaration. Send the articles of the order, and Shiplico makes the declaration. The prices are in cents, without the taxes. The weight is the one of one unit, in grams.
