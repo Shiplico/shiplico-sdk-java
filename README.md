@@ -3,7 +3,12 @@
 [![CI](https://github.com/Shiplico/shiplico-sdk-java/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-java/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-java)](LICENSE)
 
-The Shiplico Java library calls the API of Shiplico from a server written in Java or in Kotlin. It sends the orders of a shop, then reads their problems, their parcels and their tracking numbers. It also checks the signature of the webhooks.
+The Shiplico Java library calls the API of Shiplico from a server written in Java or in Kotlin. It covers the two parts of a delivery:
+
+- **At the checkout**: it lists the carriers of the shop, with the delay and the price for each buyer.
+- **After the payment**: it sends the orders, then reads their problems, their parcels and their tracking numbers.
+
+It also finds the pickup points and checks the signature of the webhooks.
 
 The API cannot create a label: a person confirms each batch in Shiplico.
 
@@ -76,6 +81,26 @@ for (parcel in shiplico.parcels().list(mapOf("status" to "labelled"))) {
     println("${parcel.order} ${parcel.trackingNumber ?: "no number"}")
 }
 ```
+
+## Checkout
+
+The merchant chooses the delivery modes, their countries and their prices under **Delivery modes** in Shiplico. Your checkout shows the ones that go to the buyer. The weight is in grams, and the amounts are in cents.
+
+```java
+for (DeliveryMode mode : shiplico.deliveryModes().list()) {
+    Integer price = mode.priceFor("CH", "8001", 800, 4500);
+    if (price != null) {
+        // "Express delivery", "DHL Express", "1 to 2 working days", 2990
+        System.out.println(mode.name() + " " + mode.carrierName() + " " + mode.description() + " " + price);
+    }
+}
+```
+
+`priceFor()` gives `null` when the mode does not go to the country, or when the cart is too heavy. The price is 0 when the goods reach the amount of the free delivery. The postal code tells the French overseas territories apart, because each one has its own prices. Show only the modes in the currency of the cart.
+
+Keep a copy of the list, so the checkout does not wait for the API. The [webhook](#webhooks) `delivery_modes.updated` tells you when to read it again. When the buyer pays, send the `name` of the mode in the field `deliveryMode` of the order: Shiplico then knows the carrier and the service of the label.
+
+The price does not include the customs duties of the destination country.
 
 ## Orders
 
