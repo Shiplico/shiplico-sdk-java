@@ -8,6 +8,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param order the identifier of the order in the shop
  * @param status draft, requested, labelled, refused, uncertain or cancelled
+ * @param carrierName the name to show to the buyer
  * @param weight in grams
  * @param trackingUrl the page of the carrier
  * @param trackingPage the page of the shop for the buyer, when the shop has one
@@ -19,6 +20,7 @@ public record Parcel(
         String order,
         String status,
         String carrier,
+        String carrierName,
         String service,
         int weight,
         @Nullable String trackingNumber,
