@@ -1,6 +1,7 @@
 package com.shiplico.model;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 /** An order as the shop knows it. */
@@ -13,7 +14,10 @@ public record OrderParams(
         @Nullable String pickupNetwork,
         @Nullable String trackingNumber,
         @Nullable OffsetDateTime placedAt,
-        @Nullable Recipient recipient) {
+        @Nullable Recipient recipient,
+        @Nullable List<Article> articles,
+        @Nullable String currency,
+        @Nullable Integer shippingPrice) {
     /** @param reference the reference that you see in your shop */
     public static Builder builder(String reference) {
         return new Builder(reference);
@@ -29,6 +33,9 @@ public record OrderParams(
         private @Nullable String trackingNumber;
         private @Nullable OffsetDateTime placedAt;
         private @Nullable Recipient recipient;
+        private @Nullable List<Article> articles;
+        private @Nullable String currency;
+        private @Nullable Integer shippingPrice;
 
         private Builder(String reference) {
             this.reference = reference;
@@ -87,6 +94,27 @@ public record OrderParams(
             return this;
         }
 
+        /** Shiplico keeps them only for a parcel that needs a customs declaration. */
+        public Builder articles(List<Article> articles) {
+            this.articles = List.copyOf(articles);
+
+            return this;
+        }
+
+        /** The currency of the prices, such as "EUR". */
+        public Builder currency(String currency) {
+            this.currency = currency;
+
+            return this;
+        }
+
+        /** What the buyer pays for the delivery without the taxes, in cents. */
+        public Builder shippingPrice(int shippingPrice) {
+            this.shippingPrice = shippingPrice;
+
+            return this;
+        }
+
         public OrderParams build() {
             return new OrderParams(
                     reference,
@@ -97,7 +125,10 @@ public record OrderParams(
                     pickupNetwork,
                     trackingNumber,
                     placedAt,
-                    recipient);
+                    recipient,
+                    articles,
+                    currency,
+                    shippingPrice);
         }
     }
 }

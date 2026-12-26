@@ -3,6 +3,7 @@ package com.shiplico;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.shiplico.model.Article;
 import com.shiplico.model.Order;
 import com.shiplico.model.OrderParams;
 import com.shiplico.model.Recipient;
@@ -24,6 +25,12 @@ final class OrderServiceTest {
                             OrderParams.builder("CMD-1001")
                                     .placedAt(OffsetDateTime.parse("2027-01-15T10:30:00+01:00"))
                                     .recipient(Recipient.builder().city("Orléans").build())
+                                    .articles(List.of(Article.builder("Soap")
+                                            .quantity(2)
+                                            .unitPrice(650)
+                                            .build()))
+                                    .currency("EUR")
+                                    .shippingPrice(1290)
                                     .build());
 
             FakeApi.Request request = api.requests.get(0);
@@ -35,7 +42,8 @@ final class OrderServiceTest {
             assertEquals(
                     ApiClient.JSON.readTree(
                             """
-                            {"reference": "CMD-1001", "placedAt": "2027-01-15T10:30:00+01:00", "recipient": {"city": "Orléans"}}
+                            {"reference": "CMD-1001", "placedAt": "2027-01-15T10:30:00+01:00", "recipient": {"city": "Orléans"},
+                            "articles": [{"name": "Soap", "quantity": 2, "unitPrice": 650}], "currency": "EUR", "shippingPrice": 1290}
                             """),
                     ApiClient.JSON.readTree(request.body()));
 
