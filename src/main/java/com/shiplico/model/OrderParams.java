@@ -61,7 +61,7 @@ public record OrderParams(
             return this;
         }
 
-        /** colissimo or mondial_relay. */
+        /** colissimo, mondial_relay, gls, dpd or chronopost. */
         public Builder pickupNetwork(String pickupNetwork) {
             this.pickupNetwork = pickupNetwork;
 
