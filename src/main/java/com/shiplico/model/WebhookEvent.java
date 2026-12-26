@@ -14,5 +14,6 @@ public record WebhookEvent(String id, String type, OffsetDateTime timestamp, Jso
     public static final String LABEL_CANCELLED = "label.cancelled";
     public static final String RETURN_CREATED = "return.created";
     public static final String BATCH_COMPLETED = "batch.completed";
+    public static final String DELIVERY_MODES_UPDATED = "delivery_modes.updated";
     public static final String PING = "ping";
 }
