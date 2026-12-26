@@ -13,7 +13,7 @@ import org.jspecify.annotations.Nullable;
 public final class ShiplicoClient {
     public static final String VERSION = "0.1.0";
 
-    private static final String API_URL = "https://api.shiplico.com";
+    private static final String API_URL = "https://api.shiplico.example";
 
     private final OrderService orders;
     private final ParcelService parcels;
