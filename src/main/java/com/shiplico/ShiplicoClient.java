@@ -2,6 +2,7 @@ package com.shiplico;
 
 import com.shiplico.service.OrderService;
 import com.shiplico.service.ParcelService;
+import com.shiplico.service.PickupPointService;
 import com.shiplico.service.WebhookEndpointService;
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -16,11 +17,13 @@ public final class ShiplicoClient {
 
     private final OrderService orders;
     private final ParcelService parcels;
+    private final PickupPointService pickupPoints;
     private final WebhookEndpointService webhookEndpoints;
 
     private ShiplicoClient(ApiClient api) {
         orders = new OrderService(api);
         parcels = new ParcelService(api);
+        pickupPoints = new PickupPointService(api);
         webhookEndpoints = new WebhookEndpointService(api);
     }
 
@@ -37,6 +40,10 @@ public final class ShiplicoClient {
 
     public ParcelService parcels() {
         return parcels;
+    }
+
+    public PickupPointService pickupPoints() {
+        return pickupPoints;
     }
 
     public WebhookEndpointService webhookEndpoints() {
