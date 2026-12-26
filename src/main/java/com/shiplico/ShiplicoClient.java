@@ -1,5 +1,6 @@
 package com.shiplico;
 
+import com.shiplico.service.DeliveryModeService;
 import com.shiplico.service.OrderService;
 import com.shiplico.service.ParcelService;
 import com.shiplico.service.PickupPointService;
@@ -15,12 +16,14 @@ public final class ShiplicoClient {
 
     private static final String API_URL = "https://api.shiplico.example";
 
+    private final DeliveryModeService deliveryModes;
     private final OrderService orders;
     private final ParcelService parcels;
     private final PickupPointService pickupPoints;
     private final WebhookEndpointService webhookEndpoints;
 
     private ShiplicoClient(ApiClient api) {
+        deliveryModes = new DeliveryModeService(api);
         orders = new OrderService(api);
         parcels = new ParcelService(api);
         pickupPoints = new PickupPointService(api);
@@ -32,6 +35,10 @@ public final class ShiplicoClient {
      */
     public static Builder builder(String apiKey) {
         return new Builder(apiKey);
+    }
+
+    public DeliveryModeService deliveryModes() {
+        return deliveryModes;
     }
 
     public OrderService orders() {
