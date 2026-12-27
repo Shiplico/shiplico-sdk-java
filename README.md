@@ -163,8 +163,6 @@ for (Parcel parcel : shiplico.parcels().list(Map.of("status", "labelled", "label
 }
 ```
 
-When `parcel.simulated()` is `true`, the label is a specimen: do not send its number to the buyer.
-
 ## Lists
 
 A `for` or `stream()` goes through all the pages and asks for them one by one. To read one page only, use its items:

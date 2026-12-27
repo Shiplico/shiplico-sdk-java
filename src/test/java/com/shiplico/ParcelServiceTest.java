@@ -2,7 +2,6 @@ package com.shiplico;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.shiplico.model.Parcel;
 import java.io.IOException;
@@ -14,7 +13,7 @@ final class ParcelServiceTest {
             """
             {"reference": "K7M2PQ9XWA", "order": "/orders/order%201001", "status": "labelled", "carrier": "ups",
              "carrierName": "UPS", "service": "ups_standard", "weight": 1600, "trackingNumber": "1Z999AA10123456784",
-             "isReturn": false, "simulated": true, "labelledAt": "2027-01-15T10:30:00+01:00"}
+             "isReturn": false, "labelledAt": "2027-01-15T10:30:00+01:00"}
             """;
 
     @Test
@@ -27,7 +26,6 @@ final class ParcelServiceTest {
             assertEquals("UPS", parcel.carrierName());
             assertEquals("1Z999AA10123456784", parcel.trackingNumber());
             assertNull(parcel.trackingPage());
-            assertTrue(parcel.simulated());
         }
     }
 
