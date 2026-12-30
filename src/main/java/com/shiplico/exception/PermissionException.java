@@ -3,7 +3,7 @@ package com.shiplico.exception;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** The plan of the shop does not include the API. */
+/** The API refuses the access. */
 public final class PermissionException extends ApiException {
     private static final long serialVersionUID = 1L;
 
