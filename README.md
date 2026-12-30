@@ -15,7 +15,7 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 ## Requirements
 
 - Java 17 or later.
-- A Shiplico plan that includes the API: Pro, Business or Scale.
+- A Shiplico account. Every plan includes the API.
 
 Do not use the library in an Android application. The key opens the whole shop, so it must stay on your server.
 
